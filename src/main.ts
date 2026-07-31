@@ -3,6 +3,8 @@ import { NestFactory } from '@nestjs/core';
 
 import { AppModule } from './app.module';
 import { GlobalExceptionFilter } from './common/filters/global-exception.filter';
+import { Reflector } from '@nestjs/core';
+import { ResponseInterceptor } from './common/interceptors/response.interceptor';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -45,6 +47,17 @@ async function bootstrap() {
       },
     }),
   );
+
+
+
+
+
+  const reflector = app.get(Reflector);
+
+app.useGlobalInterceptors(
+  new ResponseInterceptor(reflector),
+);
+
 
   /*
   |--------------------------------------------------------------------------
