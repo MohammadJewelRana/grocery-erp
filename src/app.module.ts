@@ -1,7 +1,21 @@
 import { Module } from '@nestjs/common';
-import { PrismaModule } from './prisma/prisma.module';
+import { ConfigModule } from '@nestjs/config';
+
+import { configuration, validate } from './config';
 
 @Module({
-  imports: [PrismaModule],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+
+      cache: true,
+
+      expandVariables: true,
+
+      load: [configuration],
+
+      validate,
+    }),
+  ],
 })
 export class AppModule {}
