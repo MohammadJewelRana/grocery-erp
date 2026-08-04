@@ -1,0 +1,25 @@
+export const ERROR_CODES = {
+  UNKNOWN: 'SYS_001',
+
+  VALIDATION: 'VAL_001',
+
+  UNAUTHORIZED: 'AUTH_001',
+
+  FORBIDDEN: 'AUTH_002',
+
+  NOT_FOUND: 'GEN_404',
+
+  CONFLICT: 'GEN_409',
+
+  DATABASE: 'DB_001',
+
+  PRODUCT: 'PRD_001',
+
+  USER: 'USR_001',
+
+  ORDER: 'ORD_001',
+
+  PAYMENT: 'PAY_001',
+
+  STOCK: 'STK_001',
+} as const;
